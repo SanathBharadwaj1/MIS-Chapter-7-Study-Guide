@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIS Extra Credit – Chapter 7: Software for Managers</title>
+  <style>
+    :root {
+      --bg: #f3eefc;
+      --card: rgba(255,255,255,0.9);
+      --text: #24183b;
+      --muted: #6b5f82;
+      --line: rgba(118, 81, 187, 0.14);
+      --primary: #7c4dff;
+      --primary-dark: #5427b5;
+      --accent: #e0d1ff;
+      --shadow: 0 18px 40px rgba(84, 39, 181, 0.10);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(224, 209, 255, 0.88), transparent 30%),
+        radial-gradient(circle at top right, rgba(124, 77, 255, 0.10), transparent 25%),
+        linear-gradient(180deg, #fcfbff 0%, var(--bg) 52%, #ede6fb 100%);
+      line-height: 1.65;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(252, 251, 255, 0.84);
+      border-bottom: 1px solid rgba(124, 77, 255, 0.10);
+    }
+
+    .topbar-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #a98bff);
+      color: white;
+      box-shadow: 0 10px 24px rgba(124, 77, 255, 0.24);
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(124, 77, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 56px 0 28px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .side-card,
+    .section-card,
+    .quiz-card,
+    .source-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -30px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(224, 209, 255, 0.95), rgba(224, 209, 255, 0));
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(124, 77, 255, 0.10);
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 760px;
+      margin: 16px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #a98bff);
+      color: white;
+      box-shadow: 0 10px 24px rgba(124, 77, 255, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.78);
+      color: var(--primary-dark);
+      border: 1px solid var(--line);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .side-card {
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .mini-stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(248,244,255,0.78));
+      border: 1px solid var(--line);
+    }
+
+    .mini-stat .label {
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .mini-stat .value {
+      margin-top: 6px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    main {
+      padding: 8px 0 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .section-card,
+    .quiz-card,
+    .source-card {
+      padding: 28px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      color: var(--primary-dark);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .overview-grid,
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .overview-item,
+    .term {
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(248,244,255,0.82));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .term::before,
+    .overview-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), #bea9ff);
+    }
+
+    .overview-item strong,
+    .term strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(124, 77, 255, 0.11), rgba(224, 209, 255, 0.35));
+      border: 1px solid rgba(124, 77, 255, 0.16);
+      font-weight: 700;
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .quiz-question {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(246,241,255,0.78));
+    }
+
+    .quiz-question .scenario {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .quiz-question strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+
+    .quiz-question ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .quiz-question li { margin-bottom: 6px; }
+
+    .answer {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(20, 106, 63, 0.10);
+      color: #176540;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .explanation {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .source-list li { margin-bottom: 8px; }
+
+    @media (max-width: 900px) {
+      .hero-wrap,
+      .overview-grid,
+      .term-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card,
+      .section-card,
+      .quiz-card,
+      .source-card,
+      .side-card {
+        padding: 22px;
+      }
+
+      .nav-links a {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">MIS</div>
+        <div>Chapter 7 Study Guide</div>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#vocabulary">Vocabulary</a>
+        <a href="#connections">Why It Matters</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div class="hero-card">
+        <div class="eyebrow">Chapter 7 • Software for Managers</div>
+        <h1>Learn how software types, layers, integration, and ownership choices affect business decisions.</h1>
+        <p>
+          This chapter focuses on classifying software, Konana's ecosystem, operating systems, GUIs, DBMSs,
+          middleware, enterprise applications, ERP, CRM, SCM, open versus closed source, local versus hosted software, and total cost of ownership.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#vocabulary">Review Concepts</a>
+          <a class="btn btn-secondary" href="#quiz">Take Practice Quiz</a>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <div class="mini-stat">
+          <div class="label">Main Idea</div>
+          <div class="value">Software choices shape lock-in, flexibility, and integration</div>
+        </div>
+        <div class="mini-stat">
+          <div class="label">Big Risk</div>
+          <div class="value">Looking only at purchase price instead of total cost</div>
+        </div>
+        <div class="mini-stat">
+          <div class="label">Best Reminder</div>
+          <div class="value">One shared database can create major efficiency gains</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <div class="container grid">
+      <section class="section-card" id="overview">
+        <h2>Chapter Overview</h2>
+        <p class="section-intro">
+          Chapter 7 explains how managers should think about software beyond just whether it “works.” The slides show that software decisions involve function, where the code runs, who can modify it, what standards it uses, and how it fits into the larger software ecosystem.
+        </p>
+        <div class="overview-grid">
+          <div class="overview-item">
+            <strong>Software Classification</strong>
+            Managers can classify software by what it does, who can change the source code, where the code runs, and whether standards are open or closed.
+          </div>
+          <div class="overview-item">
+            <strong>Software Ecosystem</strong>
+            Konana's ecosystem shows that software layers depend on the layers beneath them, creating lock-in and switching costs.
+          </div>
+          <div class="overview-item">
+            <strong>Core Enterprise Layers</strong>
+            The chapter covers operating systems, DBMSs, middleware, and enterprise applications such as ERP, CRM, and SCM.
+          </div>
+          <div class="overview-item">
+            <strong>Business Decisions</strong>
+            Managers also need to evaluate packaged enterprise systems, data quality, integration benefits, and total cost of ownership.
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="vocabulary">
+        <h2>Vocabulary and Key Concepts</h2>
+        <p class="section-intro">These are the Chapter 7 ideas most likely to show up in scenario-based questions.</p>
+
+        <div class="term-grid">
+          <div class="term">
+            <strong>Open Source</strong>
+            Software whose source code can be modified by anyone with the needed programming skill.
+          </div>
+          <div class="term">
+            <strong>Closed Source (Proprietary)</strong>
+            Software whose source code can only be changed by employees or authorized developers of the owning company.
+          </div>
+          <div class="term">
+            <strong>Local Software</strong>
+            Software that runs on the user's own machine and does not require a network connection to execute.
+          </div>
+          <div class="term">
+            <strong>Hosted / SaaS</strong>
+            Software that runs on a server somewhere else and usually requires a browser, client, and network connection.
+          </div>
+          <div class="term">
+            <strong>Open Standard</strong>
+            A standard that allows other firms to create compatible software without needing the owner's permission.
+          </div>
+          <div class="term">
+            <strong>Closed Standard</strong>
+            A standard where the owner must give permission for others to create complementary apps or compatible tools.
+          </div>
+          <div class="term">
+            <strong>Operating System (OS)</strong>
+            The software layer between hardware and users or applications that manages resources, coordinates tasks, reads and writes files, and controls application processing.
+          </div>
+          <div class="term">
+            <strong>Graphical User Interface (GUI)</strong>
+            A visual interface using elements such as menus, buttons, and check boxes that allows non-programmers to use computers more easily.
+          </div>
+          <div class="term">
+            <strong>Database Management System (DBMS)</strong>
+            Software used for creating, maintaining, and manipulating data. Many enterprise systems depend on a DBMS.
+          </div>
+          <div class="term">
+            <strong>Middleware</strong>
+            Software that helps different systems or applications exchange data and work together. The slides describe it as plumbing for data.
+          </div>
+          <div class="term">
+            <strong>Enterprise Application</strong>
+            Software that addresses the needs of multiple users across an organization or work group.
+          </div>
+          <div class="term">
+            <strong>ERP</strong>
+            Enterprise resource planning software that integrates many functions needed across an organization.
+          </div>
+          <div class="term">
+            <strong>CRM</strong>
+            Customer relationship management software that supports customer-related sales and marketing activities.
+          </div>
+          <div class="term">
+            <strong>SCM Software</strong>
+            Software that helps manage aspects of the supply chain, including coordination and reduction of effects like the bullwhip effect.
+          </div>
+          <div class="term">
+            <strong>Total Cost of Ownership (TCO)</strong>
+            The full cost of software beyond purchase price, including implementation, training, support, downtime, and strategic development costs.
+          </div>
+        </div>
+
+        <div class="highlight">
+          Quick exam shortcut: the smartest software choice is not always the cheapest to buy up front. Managers need to consider lock-in, integration, fit with the ecosystem, and total cost of ownership.
+        </div>
+      </section>
+
+      <section class="section-card" id="connections">
+        <h2>Why These Ideas Matter</h2>
+        <p>
+          This chapter matters because software decisions shape flexibility, cost, compatibility, and data sharing across the whole firm. Choosing an operating system, DBMS, or enterprise platform can affect what applications work, how easily systems integrate, and how hard it is to switch later.
+        </p>
+        <p>
+          It also matters because good integration can create major business value. The slides show that a firm's DBMS can support several applications inside and outside the organization, and one database can improve value chain efficiency and create real savings when messy data is cleaned up and shared properly.
+        </p>
+      </section>
+
+      <section class="quiz-card" id="quiz">
+        <h2>Chapter 7 Practice Quiz</h2>
+        <div class="quiz-list">
+          <div class="quiz-question">
+            <div class="scenario">A company is choosing between two spreadsheet tools. One runs entirely on employees' laptops without needing a network connection, while the other runs through a browser and stores everything on a vendor's servers. Management wants to classify the second product correctly before comparing costs and security risks.</div>
+            <strong>1. Which classification BEST fits the second product?</strong>
+            <ul>
+              <li>A. Open-source local software</li>
+              <li>B. Proprietary operating system</li>
+              <li>C. Hosted or SaaS user application</li>
+              <li>D. Closed-standard middleware</li>
+            </ul>
+            <div class="answer">Correct Answer: C</div>
+            <div class="explanation">Explanation: The software runs on someone else's server and is accessed through a browser, which matches hosted or SaaS software. The other options either describe a different type of software layer or different source-code and standards choices. The key detail is where the code executes.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A student buys a new laptop and later realizes that several apps, files, and accessories work differently because the machine uses a different operating system than the one she had before. She then learns that the software ecosystem has multiple layers that depend on one another.</div>
+            <strong>2. What is the BEST explanation for why this purchase decision affects so many later choices?</strong>
+            <ul>
+              <li>A. The GUI prevents all compatibility problems</li>
+              <li>B. Software ecosystems create lock-in because upper layers depend on lower ones</li>
+              <li>C. Hosted apps remove all switching costs</li>
+              <li>D. Closed source software always runs faster than open source</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: Konana's ecosystem model shows that software layers depend on those beneath them, which creates lock-in and switching costs. The other options either overstate a point or do not match the slides. The main lesson is that hardware and OS choices can shape many later software options.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A hospital uses separate systems for patient records, billing, and lab results. Managers want these systems to exchange data automatically in real time so employees do not have to copy information manually between screens.</div>
+            <strong>3. Which software component is MOST likely enabling this integration?</strong>
+            <ul>
+              <li>A. Operating system</li>
+              <li>B. Middleware</li>
+              <li>C. Consumer application</li>
+              <li>D. GUI</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: The chapter describes middleware as plumbing for data, meaning it helps systems exchange information and work together. Operating systems and GUIs play important roles, but they are not the main integration layer here. A consumer application is also not the best fit for the enterprise integration problem described.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A manufacturing firm currently stores supplier records, production schedules, and inventory information in separate files kept by different departments. Managers want one central system so multiple applications can use the same shared data instead of repeatedly duplicating and correcting records.</div>
+            <strong>4. Which technology choice would MOST directly solve this problem?</strong>
+            <ul>
+              <li>A. Replacing all applications with command-line tools</li>
+              <li>B. Adopting a DBMS-backed shared database</li>
+              <li>C. Moving from local software to closed standards only</li>
+              <li>D. Buying new hardware without changing the data structure</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: A DBMS allows multiple applications to process the same common database, which reduces duplication and improves consistency. The other options do not directly address the core data management issue. The slides emphasize that one database can support several applications and improve value chain efficiency.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A firm is comparing two ERP packages. One has a lower sticker price, but consultants warn that implementation, training, early productivity loss, support, and future changes may end up costing much more than the purchase itself. A manager argues that the firm should look beyond the upfront price before making a decision.</div>
+            <strong>5. Which concept BEST supports the manager's argument?</strong>
+            <ul>
+              <li>A. Total cost of ownership</li>
+              <li>B. Closed standards</li>
+              <li>C. Open source licensing</li>
+              <li>D. Consumer application design</li>
+            </ul>
+            <div class="answer">Correct Answer: A</div>
+            <div class="explanation">Explanation: Total cost of ownership includes much more than the initial purchase price, including implementation, deployment, training, support, and strategic development costs. The other options may matter in some software decisions, but they do not directly capture the full-cost reasoning in the scenario. The chapter explicitly warns managers not to look only at the upfront price.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="source-card" id="sources">
+        <h2>Sources</h2>
+        <ul class="source-list">
+          <li>Course slides: <em>Software for Managers</em>.</li>
+          <li>Topics include Konana's ecosystem, operating systems, DBMS, middleware, enterprise applications, ERP, CRM, SCM, and total cost of ownership.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
